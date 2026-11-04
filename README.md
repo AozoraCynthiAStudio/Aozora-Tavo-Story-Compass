@@ -79,7 +79,7 @@ Quick ideas for the current scene. New directions for the story ahead.
 
 需要 **Tavo 1.3.0或更高版本**，并已配置可用的文本AI。
 
-1. 从[Release](https://github.com/AozoraCynthiAStudio/Aozora-Tavo-Story-Compass/releases/tag/v1.0.2)下载 **Aozora剧情罗盘_v1.0.2.tpg**。GitHub自动生成的Source code压缩包不是安装包。
+1. 从[Release](https://github.com/AozoraCynthiAStudio/Aozora-Tavo-Story-Compass/releases/tag/v1.0.2)下载 **Aozora_Story_Compass_v1.0.2.tpg**。GitHub自动生成的Source code压缩包不是安装包。
 2. 在Tavo插件管理中导入并启用。
 3. 打开聊天，在最新角色回复的操作区选择即时罗盘或长线罗盘。
 4. 选中灵感，复制到输入框后修改并自行发送。
