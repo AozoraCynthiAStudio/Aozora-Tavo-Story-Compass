@@ -2,9 +2,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
-const code = fs.readFileSync(path.join(__dirname, '../plugin/entry.js'), 'utf8');
+const code = fs.readFileSync(path.join(__dirname, '../plugin/short-core.js'), 'utf8');
 const start = code.indexOf('  function cleanText(');
-const end = code.indexOf('  async function stillBound(', start);
+const end = code.indexOf('  async function collect(', start);
 assert(start >= 0 && end > start);
 const ctx = {};
 vm.runInNewContext(code.slice(start, end), ctx);
@@ -24,7 +24,7 @@ test('objects cannot become draft strings', () => assert.equal(ctx.itemFrom({dra
 test('placeholder is rejected', () => assert.equal(ctx.itemFrom({draft:'待补充'},0),null));
 test('XML content aliases retain only body', () => {const r=ctx.parseOptions(block('线索','我询问那张纸条的来历。','content'));assert.equal(r.items[0].draft,'我询问那张纸条的来历。');});
 test('mixed empty and valid XML preserves only valid bodies', () => assert.equal(ctx.parseOptions(block('交集','我向门边的人问好。')+block('线索','')+block('抉择','暂无')).items.length,1));
-test('duplicate directions cannot satisfy five-route completeness', () => assert(ctx.missingRoutes(ctx.parseOptions(routes.map((r,i)=>block('交集','我提出第'+i+'个想法。')).join('')).items).length>0));
+test('five distinct drafts need no fixed route categories', () => assert.equal(ctx.missingRoutes(ctx.parseOptions(routes.map((r,i)=>block('交集','我提出第'+i+'个想法。')).join('')).items).length,0));
 test('truncated XML cannot count as five complete routes', () => assert(ctx.missingRoutes(ctx.parseOptions(five.slice(0,-18)).items).length>0));
 test('plain fallback cannot silently count as full batch', () => assert(ctx.missingRoutes(ctx.parseOptions('我站在门口，想了想，还是先问她有没有想去的地方。').items).length>0));
 test('duplicates across routes cannot satisfy completeness', () => assert(ctx.missingRoutes(ctx.parseOptions(routes.map(r=>block(r,'我提出同一个问题。')).join('')).items).length>0));
@@ -60,7 +60,7 @@ test('short but explicit drafts are accepted without word-count padding', () => 
 });
 test('explicit empty body cannot be replaced by title or event', () => {
   const result=ctx.parseOptions('1.\n方向：交集\n标题：多出来的汤\n事件：温以蓁端汤敲门加入看球\n正文：\n2.\n方向：线索\n标题：旧照片\n正文：手机亮了，我伸手拿起来。');
-  assert.equal(result.items.length,1);assert.equal(result.items[0].direction,'线索');assert.equal(result.items[0].draft,'手机亮了，我伸手拿起来。');
+  assert.equal(result.items.length,1);assert.equal(result.items[0].direction,'');assert.equal(result.items[0].draft,'手机亮了，我伸手拿起来。');
 });
 test('short numbered dialogue stays a complete single-line option', () => {
   const result=ctx.parseOptions(routes.map((r,i)=>`${i+1}. 我问：“第${i}件事，你怎么看？”`).join('\n'));

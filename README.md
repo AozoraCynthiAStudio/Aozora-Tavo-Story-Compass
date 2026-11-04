@@ -4,157 +4,111 @@
 
 # Aozora剧情罗盘 · Aozora Story Compass
 
-故事还想继续，却不知道下一步？需要灵感时，再点开罗盘。
+**即时接住眼前，长线探索未来。**
 
-On-demand inspiration for your next roleplay moment.
+Quick ideas for the current scene. New directions for the story ahead.
 
-[下载正式版 / Download](https://github.com/AozoraCynthiAStudio/Aozora-Tavo-Story-Compass/releases/latest) · [English](#english) · [MIT License](LICENSE)
+[下载 v1.0.2 / Download](https://github.com/AozoraCynthiAStudio/Aozora-Tavo-Story-Compass/releases/tag/v1.0.2) · [更新说明](release/v1.0.2.md) · [English](#english) · [MIT License](LICENSE)
 
 </div>
 
-## 它能帮你做什么？
+## 一个罗盘，两种用法
 
-聊得很投入，却总围着同一个人物、同一件事打转？世界书里还有很多角色和故事，但不知道怎样自然地碰上他们？
+想给眼前的互动换个接法，或者真的卡文了、想探索后面的故事？1.0.2把罗盘分成两个部分，各自做好一件事。
 
-剧情罗盘结合最近剧情、可用记忆、人物卡与世界书中的相关资料，提供简短的剧情入口：一次人物交集、一条可追问的线索、一个不同的选择，或者一个现在就能提出的新活动。
+| | 即时罗盘 | 长线罗盘 |
+|---|---|---|
+| 入口 | 闪电图标 | 书页图标 |
+| 适合什么时候 | 想更快拿到几个眼前能接的选项 | 想探索支线、关系或世界接下来的发展 |
+| 怎么开始 | 点击后直接探索 | 写下期望或留空，再点“开始探索” |
+| 主要参考 | 最近两三轮对话与少量当前相关设定 | 当前剧情、可用记忆、人物与世界书资料 |
+| 得到什么 | 5条不同的短灵感 | 3个不同的长线方向与眼下第一步 |
 
-它希望帮你找到想玩的下一步，而不是替你决定整个故事。你可以选一条、改写一条，也可以只借用其中一个点子。
+<p align="center"><img src="plugin/assets/instant-silhouette.png" width="40" alt="即时罗盘：闪电">&nbsp;&nbsp;&nbsp;&nbsp;<img src="plugin/assets/long-book.png" width="40" alt="长线罗盘：书页"></p>
 
-## 和每轮附带选项的玩法有什么不同？
+## 即时罗盘：更快，着眼当前
 
-|你关心的事|剧情罗盘的做法|
-|---|---|
-|什么时候生成？|需要时主动点击，不跟正文同一轮输出。|
-|显示在哪里？|独立面板，不向正文追加选项，不依赖正则叠加美化。|
-|给什么内容？|五个固定路线的短灵感，尝试带来不同变化，而不只是替当前动作换说法。|
-|选中就发出去吗？|不会。复制到输入框后，你可以继续修改，再自行发送。|
-|等待时怎么办？|可以隐藏，后台继续生成；当前剧情仍有效时，成功完成后自动打开。|
+在最新角色回复的操作区点击“即时罗盘”，就会开始探索。
 
-独立面板减少了对正文美化的依赖，但不代表已验证兼容所有角色卡、主题和其他插件。
+它主要看最近两三轮对话，少量补充眼前相关的人物和世界设定，给出不同的说法、行动、态度或互动方式。不要求每次都引入新人物、线索或支线，留在同一个场景里也可以有不同体验。
 
-## 看看实际界面
+即时版缩短了请求中的资料与规则，优先照顾速度。实际等待时间仍取决于使用的API、模型和正文长度，不保证固定秒数。
 
-以下常规界面来自实机录屏，展示正式版沿用的操作流程。介绍图片已移除旧版本号。
+<p align="center"><img src="docs/images/instant-v1.0.2.png" width="340" alt="即时罗盘示例：五条当下可接的短灵感"></p>
 
-### 1. 需要灵感，再点开
+## 长线罗盘：探索后面的故事
 
-在最新角色回复的操作区点击“剧情罗盘”。搜索时使用紧凑小窗，不用面对一整块空白面板。
+在最新角色回复的操作区点击“长线罗盘”，先告诉它你想看到什么，也可以直接留空探索。
 
-<p align="center"><img src="docs/images/search-animation.gif" width="640" alt="实机搜索动画，灵感正在生成中，隐藏后继续生成，完成后自动打开"></p>
+你可以写：
 
-*这是搜索动画片段的循环展示，不代表完整生成只需几秒。实际等待时间取决于模型、服务和上下文。*
+- **人物关系**：“希望两个人慢慢更亲近，但保留各自的边界，不要突然表白。”
+- **支线转折**：“想从眼前的小事引出值得追查的支线，不要直接跳到新场景。”
+- **世界变化**：“想看到不同势力的诉求慢慢浮现，先从身边的小变化开始。”
 
-### 2. 五个方向，找不同的剧情入口
+输入页也有可点选的示例，填入后可以继续改。点击示例不会调用AI，点击“开始探索”才会生成。
 
-|路线|它想打开什么？|
-|---|---|
-|交集|让另一位人物参与，建立新联系，打开人物圈子。|
-|线索|带来可追问的信息、异常、发现或未完事项。|
-|抉择|面对不同期待、边界、立场或取舍，留下不同可能。|
-|开拓|从当下引出新活动、共同目标或新的去处。|
-|亲密|符合人物与关系进度的靠近、信任、陪伴或亲密邀请。|
+罗盘会结合当前剧情、可用记忆与世界书，提供3个不同的方向。每条包含能接上的依据、可能的发展、需要面对的取舍，以及现在就能采取的第一步。它们是供玩家选择的可能性，不是已发生的剧情或预定结局。
 
-<p align="center">
-<img src="docs/images/routes-encounters-clues.png" width="360" alt="实机结果：交集路线临时看摊、线索路线的路线矛盾，以及不同抉择">
-<img src="docs/images/routes-exploration-intimacy.png" width="360" alt="同一批结果滚动后的开拓和亲密路线">
-</p>
+<p align="center"><img src="docs/images/long-input-v1.0.2.png" width="340" alt="长线输入页：方向可不填，提供三个可编辑示例"> <img src="docs/images/long-result-v1.0.2.png" width="340" alt="长线方向示例：发展、取舍与眼下第一步"></p>
 
-例如这次实机结果里，“临时看摊”带来与摊主的新互动，“路线矛盾”留下可追问的问题；两张图是同一批结果的不同滚动位置。灵感是互相独立的备选，不是五件已经发生的事。
+*以上1.0.2界面图使用模拟剧情展示当前界面与操作。模型实际给出的内容会随聊天变化。*
 
-不满意可以点击“换一批”。它会尝试避开近期候选的事件核心、轮换出题角度；模型仍可能给出相似内容，不能保证每次都完全不同。
+选中的方向可以记为“探索意向”，供下次长线探索参考。它仍是尚未发生的偏好，不会改写正文、世界书或长期记忆。
 
-插件会按整条选项分组，并检查五条常规路线是否完整，以减少空白、标题或摘要被拆成选项的情况。偶尔仍遇到内容不完整或异常时，点击“重试”或“换一批”重新生成即可。重试由你主动点击，不自动增加 API 调用。
+## 原来的特殊走向仍然保留
 
-### 3. 复制之后，还是你的故事
-
-点击“复制到输入框”，面板收起，内容进入聊天输入框。你可以删改措辞、补自己的动作，也可以只保留一个想法。复制不会替你发送消息。
-
-<p align="center"><img src="docs/images/edit-in-composer.png" width="640" alt="实机演示：选项已复制到输入框，玩家继续修改文字"></p>
-
-### 4. 特定剧情下，可能出现特殊走向
-
-除了固定五条路线，当近期实际互动支持时，可能在最后追加一条不同配色的特殊走向，例如人物逐渐表达欲望、放开原有克制，或延续已有的关系变化。
+即时罗盘除了5条普通灵感，在近期实际互动有依据、符合原有条件时，可能追加一条不同配色的特殊走向，不是每次必出。
 
 亲密与欲望可以相互影响，不要求先有很高的好感；相关性化走向需要人物明确成年、双方自愿，并有实际剧情依据。黑化、立场转变等不会因为一次亲近就自动成立。
 
-<p align="center"><img src="docs/images/special-path-example.png" width="700" alt="特殊走向原创界面示例：或许不必克制，暗玫瑰色卡片和金色标识"></p>
+<p align="center"><img src="docs/images/special-path-example.png" width="640" alt="沿用的特殊走向卡片样式示例"></p>
 
-上图为特殊走向的界面示例，使用插件实际样式，并非模型实际生成的结果。示例人物均为成年人。特殊走向只在剧情条件合适时可能出现，不是每轮必出。
+*这是特殊卡片的界面示例，不是模型实际生成的结果。*
 
-### 5. 等待时可以隐藏
+## 等待、复制与换一批
 
-不必一直盯着搜索框。点击“隐藏”后会继续生成，同一剧情成功完成后自动打开。如果切换聊天或剧情已经变化，不会自动弹出旧结果；隐藏不等于取消请求。
+- **生成期间互斥**：一个罗盘在探索时，另一个入口不会发起请求；点击时会提示等待。
+- **等待时可隐藏**：后台继续生成，当前剧情仍有效时，完成后自动打开；切换聊天后不会弹出旧结果。
+- **复制后自动收起**：内容追加到输入框，面板自动隐藏。你可以修改后再自行发送，插件不会自动发送。
+- **不满意可换一批**：上次未采用的结果只用于避重，不作为已经发生的剧情。不完整或失败时保留上一批有效结果，不自动追加API调用。
+
+两种探索都使用**当前聊天选中的文本API与模型**，不需要重复填写URL和密钥。
 
 ## 安装与使用
 
-需要 Tavo 1.3.0 或更高版本，并已配置可用的文本 AI。
+需要 **Tavo 1.3.0或更高版本**，并已配置可用的文本AI。
 
-1. 前往 [Releases](https://github.com/AozoraCynthiAStudio/Aozora-Tavo-Story-Compass/releases/latest)，下载 `.tpg` 插件文件，不是 GitHub 自动生成的 Source code 压缩包。
-2. 在 Tavo 的插件管理中导入并启用。
-3. 打开聊天，在最新角色回复的操作区点击“剧情罗盘”。
-4. 等待结果，选择灵感，复制到输入框后修改并自行发送。
+1. 从[Release](https://github.com/AozoraCynthiAStudio/Aozora-Tavo-Story-Compass/releases/tag/v1.0.2)下载 **Aozora剧情罗盘_v1.0.2.tpg**。GitHub自动生成的Source code压缩包不是安装包。
+2. 在Tavo插件管理中导入并启用。
+3. 打开聊天，在最新角色回复的操作区选择即时罗盘或长线罗盘。
+4. 选中灵感，复制到输入框后修改并自行发送。
 
-## 适合谁，以及当前的边界
+如果此前安装过独立的即时、长线或测速测试插件，请停用这些测试插件，避免重复入口。
 
-适合需要时找点新思路、想认识其他人物、探索线索或改变关系进展的玩家。如果你希望每轮正文都自动附带选项，这款插件的交互方式可能不适合你。
+## 验证与边界
 
-- 额外 API 调用：每次生成或换批都会单独调用一次文本 AI，消耗对应服务的额度或费用。
-- 等待时间会变化：模型、服务响应和上下文都可能影响速度，不承诺固定秒数。
-- 需要核对内容：资料可能不完整，模型也会遗漏或误解记忆、人物身份与时间；选项是灵感，不是已确认的故事事实。
-- 发散不等于无约束：允许符合世界规则的合理新事件，但仍可能出现重复、牵强或与设定不符的候选，请自行取舍。
+1.0.2经过解析、模拟交互、生成互斥、复制后隐藏及宽窄屏检查，也在真实Tavo中试用，并获得玩家可用反馈。不同模型、剧情、主题和插件组合仍可能带来差异；手机键盘和更多长时间使用场景仍需实际使用验证。
 
-## 遇到问题如何反馈？
+模型可能给出不贴合或相似的内容，可以自行改写、换一批或重试。罗盘不保证所有设定都会进入当前请求，也不替玩家决定故事。
 
-可以通过面板右上角的“导出日志”保存诊断文件，再到 [Issues](https://github.com/AozoraCynthiAStudio/Aozora-Tavo-Story-Compass/issues) 描述现象、版本和复现步骤。剧情问题最好说明“当前实际发生了什么”和“选项哪里不符”。
+## 源码与本地检查
 
-插件诊断日志默认不保存聊天、人物卡、世界书或完整生成原文。Tavo 自身的上下文日志是另一种文件，可能包含实际提示和剧情资料；公开提交前请自行检查、删去私人信息。无需公开整套角色卡或聊天记录。
+插件源码在 `plugin/`，更新说明在 `release/`。运行 `npm test` 检查解析；浏览器流程检查需先执行 `npm install` 和 `npx playwright install chromium`，再运行 `npm run test:browser`。Windows可通过 `scripts/build.ps1` 打包并逐文件核对源码与安装包。
 
 ## English
 
-### What is Story Compass?
+**Aozora Story Compass** is an on-demand roleplay inspiration plugin for Tavo. Version 1.0.2 offers two tools:
 
-An on-demand inspiration plugin for Tavo RP. When a scene feels stuck, open the compass to explore a new encounter, clue, choice, activity, or relationship moment. It uses the recent scene and relevant available memory, character, and worldbook material to suggest short story entrances—not a complete storyline or predetermined outcome.
+- **Instant Compass** — click the lightning icon for five short suggestions grounded in the current scene. It uses recent exchanges and a small amount of relevant background to favor a lighter, faster request. It does not force a new character or subplot. Actual latency depends on your API, model and context.
+- **Long-term Compass** — click the book icon, enter the kind of development you want or leave it blank, then start exploring. It uses the story, available memory and lorebooks to suggest three possible directions, their tradeoffs and a first step you can take now.
 
-### How it works
+Conditional special directions remain available in Instant Compass when supported by recent events and the original eligibility rules. They are optional, not guaranteed. Saved exploration intentions are unrealized preferences, not story history.
 
-1. Click the compass action on the latest character reply when you need inspiration. It makes a separate AI request, rather than attaching choices to every normal response.
-2. Browse five routes in a dedicated panel: Encounters, Clues, Choices, Exploration, and Intimacy. The UI does not depend on regex-based decoration inside story text.
-3. Copy a suggestion into the composer, edit it, and decide when to send. Copying does not send it automatically.
-4. An optional, visually distinct special path may appear when supported by the actual story. Sexualized paths require clearly adult, consenting characters; changes in allegiance or morality require their own story basis.
-5. Hide the panel while waiting. Successful results reopen automatically if the same scene remains current. Hiding does not cancel the request.
+Only one mode can generate at a time. You can hide the panel while it works; valid results reopen it on completion. Copying appends the suggestion to the composer and hides the panel without sending it. Failed or incomplete rerolls preserve the last valid batch and do not trigger automatic additional requests.
 
-The regular screenshots and loading animation show the actual workflow retained in the formal release. Outdated version labels have been removed from the presentation images. The special-path card is an authored UI example, not a real model response. The loading GIF is a short loop, not a latency claim.
+Both modes use the current chat's text API and model. Requires Tavo 1.3.0 or later. Download the `.tpg` asset from [v1.0.2](https://github.com/AozoraCynthiAStudio/Aozora-Tavo-Story-Compass/releases/tag/v1.0.2), import it in Tavo and enable it. The automatic GitHub source archive is not an installable plugin package.
 
-### Install
+Current-version screenshots above use illustrative mock story content. The plugin has mocked-flow checks, desktop host testing and player feedback; behavior and output quality can still vary across models, themes and devices.
 
-Requires Tavo 1.3.0+ and a configured text AI service. Download the `.tpg` asset from [Releases](https://github.com/AozoraCynthiAStudio/Aozora-Tavo-Story-Compass/releases/latest), import and enable it in Tavo, then open the compass from the latest character reply.
-
-### Limitations and feedback
-
-Each generation or reroll makes an additional text AI call. Cost and latency depend on your model, provider, and context. Suggestions may repeat ideas or misunderstand memory, identities, time, or other story facts; review and edit them. Compatibility with every theme or third-party plugin is not guaranteed.
-
-If fewer than five complete regular routes are returned, the panel shows an incomplete-result state with a retry button. Empty or metadata-only cards are not displayed as successful results. Retries require a manual click; no automatic extra request is made.
-
-Whole-option grouping helps reduce malformed results, but occasional issues can still occur. Use Retry or Reroll if the options look incomplete or incorrect.
-
-Export diagnostic logs from the panel and report reproducible problems in [Issues](https://github.com/AozoraCynthiAStudio/Aozora-Tavo-Story-Compass/issues). Plugin diagnostics do not save full story or prompt text by default. Tavo context logs are separate and may contain private material: review before sharing.
-
-## Source & build / 源码与打包
-
-Runtime files live in `plugin/`. On Windows, with Node.js installed:
-
-```powershell
-powershell -File scripts/build.ps1
-```
-
-The script checks JavaScript syntax and creates a `.tpg` package plus SHA-256 checksum in `dist/`. No npm dependencies are required for packaging. These checks verify packaging, not model quality or compatibility on every device.
-
-Run parser/completeness regression checks with `node tests/options.test.cjs`.
-
-## License & screenshots / 授权与截图
-
-[MIT License](LICENSE) © 2026 AozoraCynthiA.
-
-The MIT license applies to this plugin's code. Story text, character cards, presets, and backgrounds visible in user-provided screenshots are demonstration context; they are not bundled with the plugin or relicensed as third-party content.
-
-MIT 授权适用于插件代码。实机截图中的故事、角色卡、预设和背景用于说明使用场景，不代表插件附赠这些内容，也不改变第三方内容原有的授权。
+Released under the [MIT License](LICENSE).

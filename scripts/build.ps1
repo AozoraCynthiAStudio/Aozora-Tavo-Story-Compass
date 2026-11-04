@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot -Parent
 $source = Join-Path $repo 'plugin'
 $manifest = Get-Content -LiteralPath (Join-Path $source 'manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-foreach ($name in @('entry.js','diagnostics.js')) {
+foreach ($name in $manifest.entry) {
     & node --check (Join-Path $source $name)
     if ($LASTEXITCODE -ne 0) { throw "Syntax check failed: $name" }
 }
@@ -17,7 +17,8 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 $archive = [IO.Compression.ZipFile]::OpenRead($zip)
 try {
     $entries = @($archive.Entries | Where-Object { $_.Name })
-    if ($entries.Count -ne 7) { throw 'Unexpected package file count' }
+    $sourceFiles = @(Get-ChildItem -LiteralPath $source -File -Recurse)
+    if ($entries.Count -ne $sourceFiles.Count) { throw 'Package file count mismatch' }
     foreach ($entry in $entries) {
         $stream = $entry.Open()
         $buffer = New-Object IO.MemoryStream
@@ -31,4 +32,3 @@ try {
 $hash = (Get-FileHash -LiteralPath $tpg -Algorithm SHA256).Hash.ToLowerInvariant()
 Set-Content -LiteralPath (Join-Path $dist 'SHA256SUMS.txt') -Value "$hash  $basename.tpg" -Encoding utf8
 Write-Output "Verified package: $tpg"
-

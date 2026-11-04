@@ -1,0 +1,13 @@
+{
+  "name": "aozora-story-compass",
+  "private": true,
+  "version": "1.0.2",
+  "description": "Tavo story inspiration plugin",
+  "scripts": {
+    "test": "node tests/options.test.cjs",
+    "test:browser": "node tests/flow.test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

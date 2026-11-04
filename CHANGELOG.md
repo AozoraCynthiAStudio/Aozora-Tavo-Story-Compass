@@ -1,5 +1,17 @@
 # Changelog / 更新记录
 
+## 1.0.2 — 2026-11-04
+
+- 罗盘拆分为即时与长线两个入口：即时更快地生成5条眼前可接的灵感；长线可输入期望或留空，结合剧情、记忆与世界书探索3个后续方向。
+- 即时主要参考最近两三轮对话和少量相关资料，不再强制凑齐固定路线；保留有剧情依据时的可选特殊走向。
+- 长线提供人物关系、支线转折和世界变化示例，可记下尚未发生的探索意向。
+- 沿用原版面板，使用闪电与书页图标区分入口；生成期间互斥，隐藏后继续，完成后重新打开。
+- 复制成功后自动隐藏面板；仍可修改，不自动发送。沿用当前聊天文本API与模型。
+- 解析、模拟流程、互斥和复制行为检查通过；已在真实Tavo试用并由玩家反馈可用。不同模型的质量与耗时可能不同。
+
+Adds Instant and Long-term Compass, preserves conditional special directions and the original panel style, and restores auto-hide after copying. Both modes use the current chat's text API and model.
+
+
 ## 1.0.1 — 2026-10-28
 
 - 优化整条选项的解析与分组，减少标题、路线和摘要被拆成选项的出现频率；兼容多行字段和 text/content 等正文标签。
