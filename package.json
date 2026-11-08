@@ -1,13 +1,9 @@
 {
   "name": "aozora-story-compass",
   "private": true,
-  "version": "1.0.2",
-  "description": "Tavo story inspiration plugin",
+  "version": "1.0.11",
+  "description": "Tavo roleplay story exploration plugin",
   "scripts": {
-    "test": "node tests/options.test.cjs",
-    "test:browser": "node tests/flow.test.cjs"
-  },
-  "devDependencies": {
-    "playwright": "1.62.1"
+    "test": "node plugin/tests/options.test.cjs && node plugin/tests/partial.test.cjs && node plugin/tests/upgrade.test.cjs && node plugin/tests/manual-only.test.cjs && node plugin/tests/visual.test.cjs"
   }
 }

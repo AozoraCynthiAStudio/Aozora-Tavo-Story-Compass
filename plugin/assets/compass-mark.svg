@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Aozora剧情罗盘">
+  <!-- Subtle hard wine-red offset, following the cream and wine silhouette language of v1.0.2. -->
+  <path d="M66 7 81 47 121 65 82 81 66 122 49 82 8 65 48 48Z" fill="#742332" transform="translate(3 4)"/>
+  <!-- Four-point needle; thick dark contour makes it recognisable at 20 px. -->
+  <path d="M64 8 79 47 118 63 79 79 64 118 49 79 10 63 49 47Z" fill="#F3E9D3" stroke="#271E23" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M64 19 64 63 112 63 79 49Z" fill="#F8F0DE"/>
+  <path d="M64 63 114 63 79 78 64 107Z" fill="#8E3040"/>
+  <path d="M64 63 64 108 49 78 16 63Z" fill="#3B252C"/>
+  <circle cx="64" cy="63" r="6" fill="#F3E9D3" stroke="#271E23" stroke-width="3"/>
+</svg>

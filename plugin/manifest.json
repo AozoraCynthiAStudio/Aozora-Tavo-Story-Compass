@@ -2,11 +2,10 @@
   "specVersion": 2,
   "id": "com.aozora.plot-inspiration",
   "name": "Aozora剧情罗盘",
-  "version": "1.0.2",
+  "version": "1.0.11",
   "minAppVersion": "1.3.0",
   "author": "Aozora",
-  "description": "即时罗盘接住眼前，长线罗盘探索未来；沿用简洁面板，结合当前剧情提供可修改的故事入口。",
-  "releaseNotes": "原罗盘加速，并增加独立长线探索。即时生成5条常规灵感，符合条件时可追加特殊走向；长线支持输入方向或留空，探索3条长线方向，并提供可编辑示例。两个入口生成期间互斥，沿用原版面板，使用当前聊天的文本API与模型。图标分别为即时闪电与长线书页。 复制成功后自动隐藏面板。",
+  "description": "Aozora 剧情罗盘帮助角色扮演玩家探索故事的更多发展可能。结合近期剧情、人物设定、世界书与相关记忆，发现人物交集、潜在线索、矛盾抉择、新事件和关系发展等值得开启的剧情分支。玩家点击消息下方的剧情罗盘，即可按需生成多个方向的线索，选择后复制到输入框继续演绎，也可换一批寻找新机会。使用当前聊天的文本模型，无需额外配置 API。",
   "cover": "cover.webp",
   "localization": {
     "defaultLocale": "zh-CN"
@@ -21,24 +20,15 @@
   "contributes": {
     "lastMessageActions": [
       {
-        "id": "open-instant",
-        "label": "即时罗盘",
-        "icon": "assets/instant-silhouette.png",
-        "role": "character"
-      },
-      {
-        "id": "open-long",
-        "label": "长线罗盘",
-        "icon": "assets/long-book.png",
+        "id": "open-inspiration",
+        "label": "剧情罗盘",
+        "icon": "assets/marketplace-icon.png",
         "role": "character"
       }
     ]
   },
   "entry": [
     "diagnostics.js",
-    "short-core.js",
-    "long-core.js",
-    "style.js",
     "entry.js"
   ]
 }

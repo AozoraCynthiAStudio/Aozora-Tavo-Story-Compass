@@ -1,0 +1,18 @@
+const fs = require('fs');
+const path = require('path');
+const assert = require('node:assert/strict');
+const base = path.resolve(__dirname, '..');
+const code = fs.readFileSync(path.join(base, 'entry.js'), 'utf8');
+const manifest = JSON.parse(fs.readFileSync(path.join(base, 'manifest.json'), 'utf8'));
+const svg = fs.readFileSync(path.join(base, 'assets/entry-icon.svg'), 'utf8');
+const png = fs.readFileSync(path.join(base, 'assets/marketplace-icon.png'));
+assert.equal(manifest.version, '1.0.11');
+assert.equal(Object.hasOwn(manifest.contributes,'inputActions'),false);
+assert.equal(manifest.contributes.lastMessageActions[0].icon, 'assets/marketplace-icon.png');
+assert(svg.includes('#FFFFFF') && svg.includes('stroke-width="11"'));
+assert(png.subarray(1,4).toString('ascii') === 'PNG');
+assert(!code.includes('header.appendChild(brand);'));
+assert(!code.includes('brand.innerHTML = compassMarkSvg;'));
+assert(code.includes('loadingNeedle.outerHTML = needleMarkup;'));
+assert(code.includes('var compassMarkSvg = '));
+console.log('PASS one message-entry icon uses bold white storybook design; title badge removed; purple loading animation preserved');

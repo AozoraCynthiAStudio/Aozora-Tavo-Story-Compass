@@ -1,11 +1,11 @@
 // Shared by the ordered entry scripts. Never record story text or API payloads.
 var aozoraCompassLog = (function () {
-  var version = "1.0.2";
+  var version = "1.0.3";
   var captureSuggestions = false;
   var runSequence = 0;
   var runs = [];
   var session = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  var key = "aozoraCompass.diagnosticsV2";
+  var key = "aozoraCompass.diagnosticsV1";
   var rows = [];
   var importantLimit = 600;
   var layoutLimit = 30;
