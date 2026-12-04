@@ -3,6 +3,8 @@ const path = require('node:path');
 const plugin = path.join(__dirname, '../plugin');
 const read = name => fs.readFileSync(path.join(plugin, name), 'utf8').replace(/^\uFEFF/, '');
 const entry = read('entry.js');
+const runtimeSources = ["diagnostics.js","dark-seeds.js","heaven-seeds.js","long-core.js","text-api.js","route.js","journal.js","entry.js"];
+fs.writeFileSync(path.join(plugin, 'runtime-entry.js'), runtimeSources.map(read).join('\n;\n'));
 const start = entry.indexOf('  function register(');
 const end = entry.indexOf('  function initialize(', start);
 const close = entry.lastIndexOf('})();');

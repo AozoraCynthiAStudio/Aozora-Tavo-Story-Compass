@@ -1,6 +1,8 @@
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot -Parent
 $source = Join-Path $repo 'plugin'
+& node (Join-Path $PSScriptRoot 'bundle-route.cjs')
+if ($LASTEXITCODE -ne 0) { throw 'Plugin bundling failed' }
 & node --check (Join-Path $source 'ui/route-tail.js')
 if ($LASTEXITCODE -ne 0) { throw 'Message fragment syntax check failed' }
 $manifest = Get-Content -LiteralPath (Join-Path $source 'manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json

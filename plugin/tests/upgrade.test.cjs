@@ -64,8 +64,8 @@ test('only original compass host action remains',()=>{
   const manifest=JSON.parse(fs.readFileSync(path.join(__dirname,'../manifest.json'),'utf8'));
   assert.equal(manifest.contributes.lastMessageActions, undefined);
   assert.equal(manifest.id,'com.aozora.plot-inspiration');
-  assert.equal(manifest.version,'4.0.6');
-  assert.deepEqual(manifest.entry,['diagnostics.js','dark-seeds.js','heaven-seeds.js','long-core.js','text-api.js','route.js','journal.js','entry.js']);
+  assert.equal(manifest.version,'4.0.7');
+  assert.equal(manifest.entry, 'runtime-entry.js');
 });
 (async()=>{
   const marker='  async function readRecentMessages(followLatest) {';
