@@ -31,7 +31,7 @@ const context = {
   characterDirectory:[]
 };
 const oldPack = v1.compactContext(context,[]);
-const newPack = current.compactContext(context,[]);
+const newPack = {latestMessage:context.latestMessage,recentMessages:context.recentMessages,route:null};
 const oldPrompt = v1.buildPrompt(oldPack,[]);
 const newPrompt = current.buildPrompt(newPack,[]);
 test('original five directions retained',()=> ['交集','线索','抉择','开拓','亲密'].forEach(route=>assert(shortGuide.includes(route))));
@@ -43,8 +43,8 @@ test('single XML contract and event for reroll',()=>{
 });
 test('director stays within legacy guide length without removing routes',()=>assert(shortGuide.length<=longGuide.length*1.1,`${shortGuide.length}/${longGuide.length}`));
 test('latest story scene retained whole',()=> assert.equal(newPack.latestMessage.content,story));
-test('memory and character remain in packet',()=> {assert(newPack.memory.length>0);assert(newPack.profiles.length>0);});
-test('worldbook exploration remains in packet',()=> assert(newPack.world.length+newPack.cast.length>0));
+test('short route reads no worldbook, memory or character profiles',()=>assert.doesNotMatch(code,/tavo\.(?:lorebook|memory|character)\./));
+test('short exploration requests new discoveries grounded in the scene',()=>assert.match(newPrompt,/打开新局面.*合理的线索或机会/));
 test('nominal prompt budget is respected',()=>assert(newPrompt.length<=8000,'new prompt '+newPrompt.length));
 test('nominal prompt is smaller than legacy',()=>assert(newPrompt.length<oldPrompt.length,`new ${newPrompt.length} old ${oldPrompt.length}`));
 test('re-roll still references only previous event summaries',()=>{
@@ -56,21 +56,20 @@ test('re-roll still references only previous event summaries',()=>{
   assert(redo.includes('换一批'));
 });
 test('no additional generation or silent retries introduced',()=>{
-  assert.equal((code.match(/tavo\.generate\(/g)||[]).length,1);
+  assert.equal((code.match(/aozoraTextApi\.generate\(/g)||[]).length,1);
   assert(code.includes('context: false'));
   assert(!/max_tokens\s*:|reasoning_effort\s*:|thinking\s*:/.test(code));
 });
 test('only original compass host action remains',()=>{
   const manifest=JSON.parse(fs.readFileSync(path.join(__dirname,'../manifest.json'),'utf8'));
-  assert.equal(manifest.contributes.lastMessageActions.length,1);
-  assert.equal(manifest.contributes.lastMessageActions[0].id,'open-inspiration');
+  assert.equal(manifest.contributes.lastMessageActions, undefined);
   assert.equal(manifest.id,'com.aozora.plot-inspiration');
-  assert.equal(manifest.version,'1.0.11');
-  assert.deepEqual(manifest.entry,['diagnostics.js','entry.js']);
+  assert.equal(manifest.version,'4.0.6');
+  assert.deepEqual(manifest.entry,['diagnostics.js','dark-seeds.js','heaven-seeds.js','long-core.js','text-api.js','route.js','journal.js','entry.js']);
 });
 (async()=>{
-  const marker='  async function readRecentMessages() {';
-  const segment=code.slice(code.indexOf(marker),code.indexOf('  function limitedField(',code.indexOf(marker)));
+  const marker='  async function readRecentMessages(followLatest) {';
+  const segment=code.slice(code.indexOf(marker),code.indexOf('  async function shortContext(',code.indexOf(marker)));
   const starts=[];
   const testContext={
     target:{chatId:'chat1',messageId:'message3'},
@@ -94,6 +93,15 @@ test('only original compass host action remains',()=>{
     assert.equal(result.messages[2].content,'店员问我要不要试做新面包。');
     assert(result.signature.includes('message3'));
   });
+  testContext.target.messageId='message2';
+  await assert.rejects(testContext.readRecentMessages(),/当前消息已变化/);
+  const refreshed=await testContext.readRecentMessages(true);
+  test('reopening short exploration can bind to the latest reply',()=>{
+    assert.equal(refreshed.anchorId,'message3');
+    assert.equal(testContext.target.messageId,'message3');
+    assert.match(code,/sceneChanged \? "重新探索" : "↻ 重试"/);
+    assert.match(code,/asiFollowLatest === "true"\) \{ refreshForCurrentScene\(true\)/);
+  });
   test('stale chat identity still rejected', async()=>{
     const bad={...testContext,target:{chatId:'different',messageId:'message3'}};
     vm.runInNewContext(segment,bad);
@@ -101,3 +109,63 @@ test('only original compass host action remains',()=>{
   });
   console.log(`Passed ${checks} upgrade checks. Original prompt chars ${oldPrompt.length}, new ${newPrompt.length}; guide ${longGuide.length}->${shortGuide.length}. No live model calls.`);
 })().catch(e=>{console.error(e);process.exitCode=1;});
+
+const routeSource = fs.readFileSync(path.join(__dirname, '../route.js'), 'utf8');
+const generateStart = routeSource.indexOf('      async function generate()');
+const landingStart = routeSource.indexOf('      panel.addEventListener("aozora-long-reopened"', generateStart);
+const source = routeSource.slice(generateStart, landingStart);
+const landing = routeSource.slice(landingStart, routeSource.indexOf(eolMarker(), landingStart));
+function eolMarker() { return '    }' + (routeSource.includes('\r\n') ? '\r\n' : '\n') + '    function close()'; }
+for (const [route, draft, expected] of [[{title:'当前长线'}, {}, 'detail'], [null, {routes:[]}, 'results'], [null, {}, 'input']]) {
+  const visits = [];
+  let reopen;
+  const context = { state: {route}, draft, pending: false, panel: {addEventListener(name, handler) { reopen = handler; }},
+    detail(current, scroll, active, origin) { assert.equal(current, route); assert.equal(origin, 'results'); assert.equal(active, true); visits.push('detail'); },
+    results() { visits.push('results'); }, input() { visits.push('input'); } };
+  vm.runInNewContext(landing, context);
+  assert.deepEqual(visits, [expected]);
+  reopen();
+  assert.deepEqual(visits, route ? [expected, 'detail'] : [expected]);
+  context.pending = true;
+  reopen();
+  assert.equal(visits.length, route ? 2 : 1);
+}
+const calls = [], errors = [], saved = [];
+let latest = 'first', changeDuringRequest = true;
+const state = {
+  pending: false, panel: { open: true, isConnected: true },
+  acquire: () => () => {}, status: {}, view: 'results', exploreOrigin: null, results() {}, input() {},
+  exploration(message) { if (message) errors.push(message); }, wish: { value: '' }, candidates: () => [],
+  history: [], seedRound: 0, bookCache: {}, state: {}, target: { chatId: 'chat1' }, page: 0, hiddenView: false,
+  restoreRouteShell() {},
+  tavo: { variable: { set: async (key, history) => saved.push(history) } }, historyKey: 'routes',
+  aozoraLongCore: {
+    uniqueRoutes: x => x,
+    prepare: async target => {
+      assert.equal(target.messageId, undefined);
+      calls.push(latest);
+      target.messageId = latest;
+      return { anchorId: latest, signature: latest };
+    },
+    snapshot: async target => {
+      assert.equal(target.messageId, undefined);
+      return { anchorId: latest, signature: latest };
+    },
+    parse: () => ({ routes: [{}] })
+  },
+  aozoraTextApi: { generate: async () => {
+    if (changeDuringRequest) latest = 'second';
+  } }
+};
+vm.runInNewContext(source, state);
+(async () => {
+  await state.generate();
+  assert.equal(saved.length, 0);
+  assert.match(errors[0], /剧情已经变化/);
+  changeDuringRequest = false;
+  await state.generate();
+  assert.deepEqual(calls, ['first', 'second']);
+  assert.equal(saved.length, 1);
+  assert.equal(state.target.messageId, undefined);
+  console.log('PASS long exploration discards stale results and retries on the latest reply');
+})().catch(error => { console.error(error); process.exitCode = 1; });

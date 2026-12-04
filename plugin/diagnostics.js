@@ -1,6 +1,6 @@
 // Shared by the ordered entry scripts. Never record story text or API payloads.
 var aozoraCompassLog = (function () {
-  var version = "1.0.3";
+  var version = "2.8.2";
   var captureSuggestions = false;
   var runSequence = 0;
   var runs = [];

@@ -1,0 +1,397 @@
+/* Story postcard, approved 500 × 620 dialog. */
+.acj-launch,.acj button{font:inherit;color:inherit;cursor:pointer}
+.acj-launch{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;margin:0 0 8px;padding:8px 14px;color:#583b37;background:#ead8cc;border:1px solid #b99585;border-radius:10px;font-weight:650}
+.acj-launch b{flex:none}.acj-launch span{font-size:.82em;text-align:right;overflow-wrap:anywhere}
+:root dialog.acj{
+  --ink:#432d29;--muted:#71524a;--berry:#884650;--paper:#ecd8c9;--line:#ba9586;
+  --top:max(var(--acj-host-top,0px),env(safe-area-inset-top),64px);
+  --bottom:max(var(--acj-host-bottom,0px),env(safe-area-inset-bottom),16px);
+  --top-gap:var(--aozora-panel-top-gap,10px);--bottom-gap:var(--aozora-panel-bottom-gap,42px);
+  box-sizing:border-box;position:fixed;inset:calc(var(--top) + var(--top-gap)) 0 calc(var(--bottom) + var(--bottom-gap));margin:auto;
+  width:var(--aozora-panel-width,min(500px,calc(100vw - 24px)));height:min(620px,calc(100dvh - var(--top) - var(--bottom) - var(--top-gap) - var(--bottom-gap)));
+  max-width:none;max-height:none;padding:0;border:1px solid #9d7567;border-radius:10px;overflow:hidden;container-type:inline-size;
+  background:var(--paper) url("../assets/journal/letter-paper-grain.png") repeat;color:var(--ink);color-scheme:light;
+  isolation:isolate;font:500 14px/1.43 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;box-shadow:0 14px 36px #190e1080;
+}
+.acj[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.acj::backdrop{background:#180f16a3}
+.acj::before{content:"";position:absolute;z-index:-1;inset:auto auto 0 0;width:92px;height:74px;background:url("../assets/journal/letter-corner-sprig.png") left bottom/contain no-repeat;mix-blend-mode:multiply;opacity:.64;pointer-events:none}
+.acj h2,.acj h3,.acj p{margin:0}.acj button:focus-visible,.acj-launch:focus-visible,.acj summary:focus-visible{outline:2px solid var(--berry,#884650);outline-offset:2px}
+.acj-head{position:relative;text-align:center;padding:17px 20px 10px}
+.acj-head h2{margin:0 36px;font-size:22px;font-weight:740;letter-spacing:.05em;overflow-wrap:anywhere;outline:none}
+.acj-head:not(.home) h2{display:flex;align-items:center;justify-content:center;gap:8px}
+.acj-head::after{content:"";display:block;margin:10px auto 1px;width:100%;height:1px;background:linear-gradient(90deg,transparent,#ae7379 17% 83%,transparent)}
+.acj-head:has(.acj-tabs)::after{display:none}
+.acj-head.home .acj-brand-art{position:absolute;left:14px;top:10px;width:79px;height:auto;mix-blend-mode:multiply}
+.acj-head.home::before{content:"";position:absolute;right:12px;top:4px;width:104px;height:61px;background:url("../assets/journal/letter-flowers.png") center/contain no-repeat;mix-blend-mode:multiply;pointer-events:none}
+.acj-title-icon{width:22px;height:22px;flex:none;fill:none;stroke:var(--berry);stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.acj .acj-close{position:absolute;right:12px;top:9px;width:38px;height:38px;border:0;border-radius:8px;background:transparent;color:var(--berry);font-size:26px;line-height:1}
+.acj-main{min-height:0;overflow:auto;padding:10px 19px 14px;scrollbar-width:thin;scrollbar-color:#a78074 transparent;overscroll-behavior:contain}
+.acj-main.acj-enter{animation:acj-in .18s ease-out}@keyframes acj-in{from{opacity:.55}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.acj-main.acj-enter{animation:none}}
+.acj-foot{display:flex;justify-content:flex-end;padding:4px 16px 10px}
+.acj .acj-back{min-height:38px;padding:0 8px;border:0;border-radius:8px;background:transparent;color:var(--berry);font-weight:740;font-size:16px}
+.acj-back:hover,.acj-close:hover{background:#a9666915}
+.acj-time{position:relative;isolation:isolate;display:flex;align-items:center;min-height:114px;margin:0 0 12px;padding:13px 15px;background:#f1dfcc;border:1px solid #bf9e85;border-radius:7px;box-shadow:0 2px 4px #7d534826;overflow:hidden;overflow-wrap:anywhere}
+.acj-time::before{content:"";position:absolute;z-index:-1;inset:0 0 0 auto;width:53%;background:url("../assets/journal/letter-postcard.png") center right/contain no-repeat;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,transparent,#000 28%);pointer-events:none}
+.acj-time::after{content:"";position:absolute;z-index:-1;inset:0;background:url("../assets/journal/letter-paper-grain.png") repeat;mix-blend-mode:multiply;opacity:.31;pointer-events:none}
+.acj-time-copy{width:64%;min-width:0}
+.acj-time-copy h3{font-size:clamp(17px,4.8cqi,24px);font-weight:730;line-height:1.27}
+.acj-time-copy .acj-time-unknown{font-size:clamp(16px,4.25cqi,21px)}
+.acj-period{margin-top:4px!important;color:var(--muted)}
+.acj-place{display:flex;align-items:baseline;gap:7px;color:var(--muted);margin-top:7px!important}
+.acj-place-pin{position:relative;top:1px;flex:none;width:10px;height:10px;border-radius:50% 50% 50% 0;background:#9b5d65;transform:rotate(-45deg)}
+.acj-place-pin::before{content:"";position:absolute;inset:3px;border-radius:50%;background:#f5e8d9}
+.acj-list{display:grid;gap:8px}
+.acj-row{display:flex;align-items:center;gap:10px;width:100%;min-height:55px;padding:4px 10px;text-align:left;border:1px solid #c4a997;border-radius:9px;background:#f3e4d57a;overflow-wrap:anywhere}
+.acj-row.home-row{min-height:62px}
+.acj-row:where(button):hover{background:#f6e8df;border-color:#a67776}
+.acj-icon{display:block;flex:none;width:42px;height:37px;object-fit:contain;mix-blend-mode:multiply}
+.acj-row.home-row .acj-icon{width:clamp(57px,19cqi,109px);height:50px}
+.acj-copy{display:block;min-width:0;flex:1}
+.acj-copy b,.acj-copy small{display:block}
+.acj-row.home-row .acj-copy{border-inline-start:1px solid #b87777;padding-inline-start:11px}
+.acj-row.home-row .acj-copy b{font-size:16px}
+.acj-copy small,.acj-muted{color:var(--muted);font-size:.86em}
+.acj-arrow{font-size:1.5em;color:var(--berry);flex:none}
+.acj-badge,.acj-flag{flex:none;border-radius:12px;background:#94515a;color:#fff8f4;padding:1px 7px;font-size:.79em}
+.acj-flag{background:#f3d6ad;color:#623e24}
+.acj-row.soon{border-inline-start:3px solid #bd8354;background:#f2dfc7}
+.acj-tabs{display:flex;align-items:center;gap:7px}
+.acj-tabs{margin:12px auto 1px}
+.acj-tabs button{flex:1;min-height:36px;border:1px solid #bc958a;border-radius:9px;background:#f3e3d469;color:var(--ink);font-weight:650}
+.acj-tabs button[aria-pressed=true]{background:#95545c;border-color:#95545c;color:#fff9f6}
+
+
+
+.acj-record,.acj-empty,.acj details{padding:12px 14px;background:#f3e5d7b3;border:1px solid #c1a394;border-radius:9px;overflow-wrap:anywhere}
+.acj-record h3{font-size:1.08em}
+.acj-record p,.acj details p{margin-top:5px}
+.acj details summary{cursor:pointer;font-weight:700;color:var(--berry)}
+.acj details p{white-space:pre-wrap}
+.acj-history-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.acj-history-head small{border-inline-start:1px solid #bb9c8c;padding-inline-start:8px}
+.acj-record-plaque{display:block;margin:6px auto 0;color:var(--muted);font-size:12px}
+.acj-day-group h3{display:table;margin:0 auto 7px;padding:2px 12px;border-radius:6px;background:#e6cbbf}
+.acj-day-group .acj-muted{font-weight:650}
+.acj-empty-state{display:grid;justify-items:center;align-content:center;gap:7px;text-align:center;min-height:clamp(230px,48dvh,360px);padding:14px 8px}
+.acj-empty-art{display:block;width:min(88%,310px);height:clamp(104px,24dvh,201px);object-fit:contain;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse,#000 45%,transparent 79%)}
+.acj-empty-art:not([src*="letter-"]){filter:sepia(.38) saturate(.78)}
+.acj-empty-state h3{font-size:clamp(17px,4.4cqi,22px);font-weight:710;letter-spacing:.04em}
+.acj-empty-state p{max-width:24em;font-size:13px;line-height:1.55;color:var(--muted)}
+@container (max-width:360px){
+  .acj-main{padding-inline:12px}.acj-head{padding-inline:12px}
+  .acj-head.home .acj-brand-art{width:59px;left:7px;top:13px}
+  .acj-head.home::before{width:62px;right:4px}
+  .acj-head h2{font-size:19px}
+  .acj-time{min-height:106px;padding-inline:11px}
+  .acj-time-copy{width:72%}
+  .acj-row.home-row{min-height:53px}
+  .acj-row.home-row .acj-icon{height:39px}
+}
+.acj-time-copy h3{text-wrap:balance}
+.acj-time::after{opacity:.09}
+.acj-main[data-art=port]{scrollbar-width:thin}
+/* Preserve the PNG's geometry and allocate space for all four home entrances. */
+.acj-time{
+  box-sizing:border-box;min-height:0;aspect-ratio:3/1;
+  padding:clamp(18px,6cqi,31px) 18px 16px;margin:0 0 8px;overflow:visible;
+  background:none;border:0;border-radius:0;box-shadow:none;
+}
+.acj-time::before{
+  inset:0;width:auto;
+  background:url("../assets/journal/letter-postcard.png") center/contain no-repeat;
+  mix-blend-mode:normal;mask-image:none;
+}
+.acj-time::after{content:none}
+.acj-time-copy{width:61%;padding-inline-start:3px}
+.acj-time-copy h3{font-size:clamp(16px,4.2cqi,21px)}
+.acj-main[data-art=port] .acj-list{gap:7px}
+.acj-row.home-row{box-sizing:border-box;min-height:61px;padding:4px 10px}
+.acj-row.home-row .acj-icon{
+  width:clamp(62px,20cqi,105px);height:47px;
+  object-fit:contain;mix-blend-mode:normal;
+}
+@container (max-width:360px){
+  .acj-time{padding:18px 10px 11px}
+  .acj-time-copy{width:65%}
+  .acj-row.home-row{min-height:54px;padding:4px 8px}
+  .acj-row.home-row .acj-icon{width:64px;height:41px}
+}
+@media (max-height:740px){
+  .acj-main[data-art=port]{padding-block:5px 8px}
+  .acj-row.home-row{min-height:52px}
+  .acj-row.home-row .acj-icon{height:39px}
+}
+.acj-time{height:clamp(103px,31cqi,151px);aspect-ratio:auto}
+.acj-time-copy{max-height:100%;overflow:auto;scrollbar-width:thin}
+.acj-main[data-art=port] .home-row .acj-copy small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acj-row.home-row{height:61px}
+@container (max-width:390px){
+  .acj-time{height:clamp(96px,31cqi,118px);padding-block:22px 12px}
+  .acj-row.home-row{height:54px;min-height:54px}
+}
+@media (max-height:740px){
+  .acj-time{height:clamp(96px,29cqi,133px)}
+  .acj-row.home-row{height:50px;min-height:50px}
+  .acj-main[data-art=port] .acj-list{gap:6px}
+}
+.acj-head.home::after{
+  height:17px;margin:5px auto 0;
+  background:url("../assets/journal/letter-bow.png") center/31px 17px no-repeat,
+    linear-gradient(90deg,transparent,#ae7379 12% 100%) left center/calc(50% - 18px) 1px no-repeat,
+    linear-gradient(90deg,#ae7379 0 88%,transparent) right center/calc(50% - 18px) 1px no-repeat;
+}
+.acj .acj-time{width:100%;text-align:left;align-items:center}
+.acj-time-copy{display:grid;justify-items:start;align-content:start;gap:3px;overflow:hidden}
+.acj-time-copy h3,.acj-time-copy .acj-place span:last-child{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acj-time-copy .acj-place{margin-top:0!important;max-width:100%}
+
+.acj-head.home{padding-bottom:4px}
+@container(max-width:390px){
+  .acj-time-copy{gap:2px}
+
+  .acj-time{padding-block:18px 9px}
+}
+.acj-head.home{padding-bottom:0}
+.acj-main[data-art=port]{padding-block:0 6px}
+.acj[data-page=home] .acj-foot{padding-block:2px 8px}
+.acj-time{height:clamp(102px,29cqi,139px);margin-bottom:6px;padding-inline:clamp(14px,5cqi,25px)}
+.acj-time::before{inset:0}
+.acj-time-copy{gap:4px}
+.acj-time-copy .acj-time-unknown{font-size:clamp(14px,3.9cqi,19px);font-weight:650}
+
+@container(max-width:390px){
+  .acj-time{padding-block:17px 9px}
+  .acj-time-copy{gap:2px}
+}
+/* The bare PNG is 3:1. Drive it from the shared column width, not the card height. */
+.acj-main[data-art=port]{--acj-home-gutter:19px;padding-inline:var(--acj-home-gutter)}
+.acj .acj-time{
+  height:calc((100cqi - 2 * var(--acj-home-gutter)) / 3);
+  min-height:0;padding:clamp(15px,5cqi,25px) clamp(19px,6cqi,31px) clamp(9px,3cqi,15px);
+  margin-bottom:4px;
+}
+.acj-time::before{
+  inset:0 -6px auto;aspect-ratio:3/1;
+  background-size:100% auto;background-position:center top;
+}
+.acj-time-copy{width:min(100%,25ch);max-width:64%}
+@container (max-width:360px){
+  .acj-main[data-art=port]{--acj-home-gutter:12px}
+}
+/* Subpages use the same visual hierarchy as the story-postcard design. */
+.acj-head:not(.home){
+  display:grid;grid-template-columns:minmax(0,1fr);
+  padding:clamp(16px,5cqi,25px) 21px 5px;
+}
+.acj-head:not(.home)::before{
+  content:"";position:absolute;inset:3px auto auto 7px;
+  width:clamp(65px,21cqi,104px);height:63px;
+  background:url("../assets/journal/letter-flowers.png") center/contain no-repeat;
+  transform:scaleX(-1);mix-blend-mode:multiply;pointer-events:none;
+}
+.acj-head:not(.home) h2{
+  display:block;grid-area:1/1;margin:0 clamp(39px,18cqi,90px);
+  font-size:clamp(20px,5.5cqi,27px);font-weight:690;line-height:1.25;color:var(--ink);
+}
+.acj-head:not(.home)::after{
+  grid-area:2/1;display:block;height:17px;margin:7px auto 0;
+  background:url("../assets/journal/letter-bow.png") center/31px 17px no-repeat,
+    linear-gradient(90deg,transparent,#ae7379 12% 100%) left center/calc(50% - 18px) 1px no-repeat,
+    linear-gradient(90deg,#ae7379 0 88%,transparent) right center/calc(50% - 18px) 1px no-repeat;
+}
+.acj-head:not(.home) :is(.acj-tabs,.acj-record-plaque){grid-area:3/1}
+.acj-head:not(.home) .acj-tabs{width:min(100%,408px);margin:12px auto 0;gap:8px}
+.acj-head:not(.home) .acj-tabs button{min-height:38px;border-radius:14px;font-size:clamp(15px,4.1cqi,20px)}
+.acj[data-page]:not([data-page=home]) .acj-empty-state{min-height:0;padding:12px 8px 6px;gap:7px}
+.acj[data-page]:not([data-page=home]) .acj-empty-art{
+  width:min(100%,413px);height:clamp(135px,33dvh,260px);
+  object-fit:contain;mask-image:none;
+}
+.acj[data-page]:not([data-page=home]) .acj-empty-state h3{
+  font-size:clamp(19px,5.2cqi,26px);font-weight:650;color:#634139;
+}
+.acj[data-page]:not([data-page=home]) .acj-empty-state h3::after{
+  content:"";display:block;width:min(100%,164px);height:14px;margin:6px auto 0;
+  background:url("../assets/journal/letter-flourish.png") center/contain no-repeat;
+}
+:root dialog.acj{height:min(548px,calc(100dvh - var(--top) - var(--bottom) - var(--top-gap) - var(--bottom-gap)))}
+.acj .acj-foot{padding:2px 16px 8px}
+.acj-main[data-art=port]{padding-bottom:6px}
+.acj-time-copy h3{font-size:clamp(17px,4.5cqi,23px)}
+.acj-time-copy .acj-place{margin-top:5px!important}
+.acj-is-empty .acj-main > .acj-list{min-height:100%;align-content:center}
+.acj.acj-is-empty .acj-empty-state{
+  padding:14px 8px 2px;gap:6px;
+}
+.acj.acj-is-empty .acj-empty-art{
+  height:clamp(115px,30dvh,224px);width:min(100%,385px);margin:0;
+  mask-image:none;mix-blend-mode:normal;
+}
+.acj.acj-is-empty .acj-empty-art[src*="letter-linked-notes"]{mix-blend-mode:multiply}
+.acj.acj-is-empty .acj-empty-state h3{font-size:clamp(18px,4.7cqi,24px)}
+.acj-collection{display:flex;align-items:center;gap:7px;margin-inline-end:auto;min-width:0;color:var(--muted);font-size:11px}
+.acj-collection .acj-collect{padding:4px 7px;border:1px solid #bc958a;border-radius:6px;background:#f5e3d5;color:var(--berry);white-space:nowrap}
+.acj[data-page=home] .acj-row.home-row{height:65px}
+@media(max-height:740px){.acj[data-page=home] .acj-row.home-row{height:53px}}
+.acj [data-art] .acj-thought-text{white-space:pre-wrap;line-height:1.65}
+
+/* Mist stationery. Shared by the journal home, tabs, records and empty states. */
+:root dialog.acj{
+  --ink:#233449;--muted:#39495b;--berry:#375776;--paper:#b8c1cd;--line:#78889a;
+  background:var(--paper);border-color:#8796a8;box-shadow:0 12px 34px #11202b80;
+}
+.acj::backdrop{background:#121c29a3}
+.acj::before{inset:auto 0 0;width:auto;height:78px;opacity:.92;mix-blend-mode:normal;background:url("../assets/journal/mist-mountains.png") center bottom/100% auto no-repeat}
+.acj-head.home::before,.acj-head:not(.home)::before{inset:0 20px auto auto;width:36px;height:54px;background:url("../assets/journal/mist-bookmark.png") center top/contain no-repeat;transform:none;mix-blend-mode:normal}
+.acj-head:not(.home)::before{inset:0 auto auto 18px}
+.acj-head.home .acj-brand-art{mix-blend-mode:normal}
+.acj-head.home::after,.acj-head:not(.home)::after{
+  background:linear-gradient(90deg,transparent,#8d7956 20% 80%,transparent) center/100% 1px no-repeat;
+  content:"✦";color:#765d35;font-size:16px;line-height:17px;text-shadow:3px 0 var(--paper),-3px 0 var(--paper);
+}
+.acj-launch{background:#35465b;border-color:#657a90;color:#e2e8ee}
+.acj-time::before{background-image:url("../assets/journal/mist-postcard.png")}
+.acj-time-copy .acj-place{color:#39495b}.acj-place-pin{background:#4d6a89}
+.acj .acj-row,.acj .acj-record,.acj .acj-empty,.acj details{background:#c7ccd388;border-color:#8998aa}
+.acj .acj-row:where(button):hover,.acj .acj-row:where(button):focus-visible{background:#c4d1e3;border-color:#587ba3}
+.acj .acj-row.soon{background:#cebea5;border-inline-start-color:#987949}
+.acj-row.home-row .acj-copy,.acj-history-head small{border-color:#8391a3}
+.acj .acj-badge{background:#476583;color:#f4f6f9;min-width:23px;text-align:center;box-sizing:border-box}
+.acj-tabs button,.acj-collection .acj-collect{background:#c2ccd8;border-color:#71859c;color:#294561}
+.acj-tabs button[aria-pressed=true]{background:#415e7c;border-color:#415e7c;color:#f2f5f8}
+.acj-day-group h3{background:#aebed1}
+.acj.acj-is-empty .acj-empty-art{filter:saturate(.68) hue-rotate(9deg);mix-blend-mode:multiply}
+.acj[data-page]:not([data-page=home]) .acj-empty-state h3{color:var(--ink)}
+.acj[data-page]:not([data-page=home]) .acj-empty-state h3::after{background:linear-gradient(90deg,transparent,#9a8159,transparent) center/100% 1px no-repeat}
+.acj .acj-back:hover,.acj .acj-close:hover{background:#63819f25}
+:root dialog.acj{--paper:#c5ced9}
+.acj-time::before{filter:brightness(1.13) saturate(1.08)}
+.acj .acj-icon{mix-blend-mode:normal;filter:brightness(1.07) saturate(1.12)}
+.acj.acj-is-empty .acj-empty-art{mix-blend-mode:normal;filter:none}
+.acj.acj-is-empty .acj-empty-art[src*="letter-linked-notes"]{mix-blend-mode:normal}
+.acj .acj-back{
+  min-width:86px;padding-inline:11px;border:1px solid #8095ad;
+  background:#b9c8d8;color:#294561;
+  box-shadow:0 2px 5px #263d5933,inset 0 1px #ebf1f455;
+}
+.acj .acj-back:hover{background:#c5d2e0}
+
+/* Small bright accents keep the stationery readable without lighting up the panel. */
+.acj-head.home::after,.acj-head:not(.home)::after{color:#a26a25}
+.acj .acj-badge{background:#386b9a;color:#fff}
+.acj .acj-tabs button[aria-pressed=true]{background:#3f678d;border-color:#3f678d}
+.acj .acj-arrow{color:#38648e}
+
+/* Fade the artwork into the paper, leaving the lower edge within the rounded panel. */
+.acj::before{height:auto;aspect-ratio:1150/132;background-size:100% 100%;mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.18) 20%,rgba(0,0,0,.65) 55%,#000 92%);opacity:.88}
+.acj .acj-back{display:inline-flex;align-items:center;justify-content:center;line-height:1.2}
+
+/* The same low-luminance midnight surfaces used by the exploration windows. */
+:root dialog.acj{
+  --ink:#e1eaf8;--muted:#b6c7df;--berry:#cadcf6;--paper:#192842;--line:#526b91;
+  color:var(--ink);color-scheme:dark;
+  background:radial-gradient(ellipse at 10% 0,#2c436880,transparent 55%),linear-gradient(145deg,#152238,#1e3154);
+  border-color:#6683a9;box-shadow:0 12px 35px #071021ba,inset 0 1px #a0b9dd30;
+}
+.acj::before{
+  height:115px;aspect-ratio:auto;
+  background:url("../assets/route-night-sky.png") center bottom / 100% auto no-repeat;
+  mask-image:linear-gradient(to bottom,transparent,#000 88%);opacity:.45;
+}
+.acj-head.home::before,.acj-head:not(.home)::before{background:none}
+.acj-head.home::after,.acj-head:not(.home)::after{
+  background:linear-gradient(90deg,transparent,#8aa9d076,transparent) center/100% 1px no-repeat;
+  color:#b2c9ed;
+}
+.acj-launch{background:#34495e;border-color:#677e98;color:#e5edf8}
+.acj .acj-time::before{
+  inset:3px 0 0;aspect-ratio:auto;border-radius:13px;border:1px solid #6482a8;
+  background:#192a49 url("../assets/route-night-sky.png") center center / cover no-repeat;
+  filter:none;box-shadow:inset 0 1px #c0d4f729;
+}
+.acj-time-copy .acj-place{color:#c5d6ed}
+.acj-place-pin{background:#a4c3ee}
+.acj-place-pin::before{background:#314d75}
+.acj .acj-row,.acj .acj-record,.acj .acj-empty,.acj details{
+  background:linear-gradient(115deg,#293e62,#223455);
+  border-color:#5a739b;color:#e1eaf8;
+}
+.acj .acj-row:where(button):is(:hover,:focus-visible){background:#31496f;border-color:#90a9cb}
+.acj .acj-row.soon{background:#393a50;border-inline-start-color:#bc9565}
+.acj-row.home-row .acj-copy,.acj-history-head small{border-color:#8297b4}
+.acj .acj-icon{filter:none;mix-blend-mode:normal}
+.acj .acj-badge{color:#10243e;background:#b7cdef}
+.acj .acj-arrow{color:#b2c9ed}
+.acj .acj-back,.acj-tabs button,.acj-collection .acj-collect{
+  background:#2b4367;border-color:#809bbd;color:#e0ebfb;box-shadow:0 2px 6px #0a152c65;
+}
+.acj .acj-back:hover,.acj-tabs button:hover{background:#37577d}
+.acj-tabs button[aria-pressed=true]{background:#46658e;border-color:#9ab0ce;color:#eef4fc}
+.acj-day-group h3{background:#384f73}
+.acj[data-page]:not([data-page=home]) .acj-empty-state h3{color:var(--ink)}
+.acj.acj-is-empty .acj-empty-art{
+  filter:brightness(.82) saturate(.82);mix-blend-mode:normal;
+  mask-image:radial-gradient(ellipse,#000 50%,transparent 78%);
+}
+.acj.acj-is-empty .acj-empty-art[src*="letter-linked-notes"]{mix-blend-mode:normal}
+.acj .acj-close{color:#c1d4ee}
+.acj.acj-is-empty .acj-empty-art[src*="night-"]{width:min(60%,225px);height:clamp(92px,23dvh,155px);filter:none;mask-image:none}
+.acj[data-page]:not([data-page=home]) .acj-empty-state h3::after{background:linear-gradient(90deg,transparent,#8aa9d086,transparent) center/100% 1px no-repeat}
+
+.acj::before{
+  background-image:url("../assets/route-night.png");opacity:.62;
+  height:128px;mask-image:linear-gradient(to bottom,transparent,#000 68%);
+}
+.acj-empty-state .acj-collection{margin:5px auto 0;justify-content:center;flex-wrap:wrap}
+
+.acj::before{
+  height:clamp(112px,43cqi,204px);background-image:url("../assets/route-night-atlas.png");
+  background-size:100% auto;opacity:.86;
+  mask-image:linear-gradient(to bottom,transparent,#000 80%);
+}
+.acj[data-page="people"] .acj-copy small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acj-move-title{font-weight:650}
+.acj-news-tail{margin:1lh 0 0;color:inherit;line-height:inherit;overflow-wrap:anywhere}
+.acj-news-tail p{margin:.6em 0 0}
+.acj::before{inset:auto 0 0;height:auto;aspect-ratio:3/1;background-size:100% 100%;mask-image:none}
+
+.acj::before{height:clamp(148px,48cqi,247px);aspect-ratio:auto;background:url("../assets/route-night.png") center bottom/cover no-repeat;opacity:.94;mask-image:linear-gradient(to bottom,transparent,#000 44%)}
+.acj .acj-back{background:#243e60;color:#ecf4ff;text-shadow:0 1px 2px #0e2137;border-color:#819bbe}
+
+.acj .acj-main{overflow-x:hidden;min-width:0}
+.acj .acj-list{grid-template-columns:minmax(0,1fr)}
+.acj .acj-row{box-sizing:border-box;min-width:0;max-width:100%}
+.acj .acj-copy{overflow:hidden}
+.acj[data-page="people"] .acj-copy small{display:block;max-width:100%}
+.acj-person-entry + .acj-person-entry{border-top:1px solid #8297b44d;padding-top:7px}
+.acj::before{opacity:.70;filter:brightness(.78)}
+
+.acj .acj-time{height:auto;min-height:clamp(95px,29cqi,150px);padding-block:13px}
+.acj .acj-time-copy{width:100%;max-width:none;max-height:none;overflow:visible}
+.acj .acj-time-copy :is(h3,.acj-place span:last-child){
+  white-space:normal;text-overflow:clip;overflow:visible;overflow-wrap:anywhere;
+  text-shadow:0 1px 4px #081222;
+}
+.acj-record-marker{
+  display:inline-block;padding:1px 7px;border-radius:5px;
+  background:#344965;color:#b9cbe1;font-size:11px;font-weight:650;line-height:1.5;
+}
+.acj-record-marker.is-current{background:#a8c7e9;color:#142d4c}
+.acj .acj-person-entry{margin-top:7px;padding:7px 9px;border-inline-start:2px solid #647e9b}
+.acj .acj-person-entry.is-current{background:#36598665;border-inline-start-color:#a8c7e9;border-radius:0 5px 5px 0}
+.acj::before{opacity:.60;filter:brightness(.72)}
+.acj .acj-back{
+  background:#202f49d9;border:1px solid #7994b079;box-shadow:none;
+  min-width:72px;min-height:38px;font-size:14px;text-shadow:none;
+}
+.acj .acj-back:hover{background:#2e435f}
+
+.acj::before{height:clamp(135px,45cqi,224px);opacity:.76;filter:brightness(.90);mask-image:linear-gradient(transparent,#000 65%,#000)}
+.acj .acj-back{
+  color:#dce7f7;background:transparent;border-color:transparent;text-shadow:0 1px 3px #0a1729;
+  min-height:39px;font-size:13px;font-weight:600;
+}
+.acj .acj-back:is(:hover,:focus-visible){background:#405b8066;border-color:#89a8ce95}
+.acj-news-time{font-weight:650;margin:0 0 1lh!important}
