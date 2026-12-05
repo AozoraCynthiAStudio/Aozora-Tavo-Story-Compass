@@ -6,7 +6,7 @@ const code = fs.readFileSync(path.join(base, 'entry.js'), 'utf8');
 const manifest = JSON.parse(fs.readFileSync(path.join(base, 'manifest.json'), 'utf8'));
 const svg = fs.readFileSync(path.join(base, 'assets/entry-icon.svg'), 'utf8');
 const png = fs.readFileSync(path.join(base, 'assets/marketplace-icon.png'));
-assert.equal(manifest.version, '4.0.8');
+assert.equal(manifest.version, '4.1.0');
 assert.equal(Object.hasOwn(manifest.contributes,'inputActions'),false);
 assert.equal(manifest.contributes.htmlFragments[0].src, "ui/route-tail.html");
 assert(svg.includes('#FFFFFF') && svg.includes('stroke-width="11"'));

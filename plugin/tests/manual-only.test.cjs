@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const code = fs.readFileSync(path.join(__dirname, '..', 'entry.js'), 'utf8');
 const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'manifest.json'), 'utf8'));
 
-assert.equal(manifest.version, '4.0.8');
+assert.equal(manifest.version, '4.1.0');
 assert.equal(manifest.id, 'com.aozora.plot-inspiration');
 assert.equal(manifest.contributes.lastMessageActions, undefined);
 assert.equal(Object.prototype.hasOwnProperty.call(manifest.contributes, 'inputActions'), false);

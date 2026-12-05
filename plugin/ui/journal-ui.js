@@ -15,6 +15,12 @@ var aozoraJournalUI = (function () {
     details.append(summary, body);
     return details;
   }
+   function isSpecialLabel(value) {
+     var label = value.replace(/^[\[【（(]|[\]】）)]$/g, "").trim()
+       .replace(/^(?:类型|分类|方向|路线|type|kind|direction)\s*[:：=]\s*/i, "");
+     return /^(?:special|(?:特殊|出格)(?:短线|分支|走向|路线|选项)?)$/iu.test(label);
+   }
+
   async function sceneCard(chatId) {
     var fragment = document.createDocumentFragment();
     var [chat, messages] = await Promise.all([tavo.chat.current(), tavo.message.find([])]);
@@ -31,8 +37,10 @@ var aozoraJournalUI = (function () {
       var detail = rest.join("｜");
       if (kind === "见闻" && detail) news.push({title: title, detail: detail});
       if (kind === "心声" && detail && title !== chat.persona?.name) thoughts.push({title: title, detail: detail});
-      if (kind === "短线") ordinary.push([title, ...rest].join("｜"));
-      if (kind === "特殊") special.push([title, ...rest].join("｜"));
+      if (kind === "短线" && detail && isSpecialLabel(title)) special.push(detail);
+      else if (kind === "短线") ordinary.push([title, ...rest].join("｜"));
+      else if (isSpecialLabel(kind)) special.push(detail && isSpecialLabel(title) ? detail : [title, ...rest].join("｜"));
+
     });
     function passage(entry) {
       var row = element("div", "", "acr-scene-passage");
